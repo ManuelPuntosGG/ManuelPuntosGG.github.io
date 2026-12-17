@@ -3,12 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Suma — Finanzas Personales | Soporte Oficial</title>
+  <title>Suma — Finanzas Personales | Multimoneda y Local-First</title>
   <meta
     name="description"
-    content="Suma Finanzas: gestión financiera personal bimonetaria 100% local-first para Android e iOS. Centro de soporte oficial de MP Devs."
+    content="Suma Finanzas: controla tus cuentas en Bolívares, USD BCV, EUR BCV y USDT con tasas en vivo, escaneo OCR local, deudas en cuotas, presupuestos y privacidad 100% local-first en Android e iOS."
   />
   <meta name="theme-color" content="#070A10" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Suma — Finanzas Personales" />
+  <meta
+    property="og:description"
+    content="Tu gestión financiera personal en Bolívares, USD BCV, EUR BCV y USDT. 100% local-first en tu dispositivo."
+  />
+  <meta property="og:url" content="https://manuelpuntosgg.github.io/" />
+  <meta property="og:image" content="https://manuelpuntosgg.github.io/assets/logo.png" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -20,22 +30,31 @@
       --surface-0: #070A10;
       --surface-1: #0F141F;
       --surface-2: #151C2B;
+      --surface-3: #1C2538;
       --border-hairline: #1E293B;
       --border-strong: #2E3C54;
+      --border-specular: rgba(255, 255, 255, 0.1);
       --text-primary: #F4F7FB;
       --text-secondary: #94A3B8;
-      --text-muted: #8395AD;
+      --text-muted: #7C8EA6;
       --brand-primary: #2563EB;
-      --brand-primary-text: #60A5FA;
+      --primary-text: #60A5FA;
       --brand-jade: #057A55;
-      --brand-jade-text: #34D399;
+      --success-text: #34D399;
       --currency-usdt: #2DD4BF;
+      --vault-indigo: #A5B4FC;
+      --warning-text: #FBBF24;
+      --danger-text: #FB7185;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -46,17 +65,108 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      -webkit-font-smoothing: antialiased;
       background-image:
-        radial-gradient(600px 420px at 15% -5%, rgba(16, 185, 129, 0.14), transparent 65%),
-        radial-gradient(520px 380px at 88% 10%, rgba(37, 99, 235, 0.14), transparent 65%);
+        radial-gradient(680px 440px at 14% -4%, rgba(16, 185, 129, 0.14), transparent 65%),
+        radial-gradient(620px 420px at 88% 8%, rgba(37, 99, 235, 0.14), transparent 65%);
     }
 
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Header / Nav ─────────────────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 10, 16, 0.78);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-specular);
+      object-fit: cover;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-text strong {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+
+    nav a:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* ── Main container ───────────────────────────────────────────── */
     main {
       width: 100%;
-      max-width: 820px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 48px 20px 64px;
+      padding: 52px 20px 72px;
       flex: 1;
+    }
+
+    /* ── Hero ─────────────────────────────────────────────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 56px;
     }
 
     .badge {
@@ -65,46 +175,51 @@
       gap: 8px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(52, 211, 153, 0.12);
+      background: rgba(52, 211, 153, 0.11);
       border: 1px solid rgba(52, 211, 153, 0.28);
-      color: var(--brand-jade-text);
-      font-size: 12px;
+      color: var(--success-text);
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--brand-jade-text);
-    }
-
-    .hero {
-      margin-bottom: 36px;
+      background: var(--success-text);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 2.85rem);
+      font-size: clamp(2.1rem, 4.6vw, 3.1rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 14px;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin-bottom: 16px;
     }
 
-    .hero p {
+    h1 .accent {
+      background: linear-gradient(120deg, #34D399 0%, #60A5FA 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
       color: var(--text-secondary);
-      font-size: 1.05rem;
-      max-width: 620px;
-      margin-bottom: 28px;
+      font-size: 1.03rem;
+      max-width: 540px;
+      margin-bottom: 26px;
     }
 
     .cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      margin-bottom: 22px;
     }
 
     .btn {
@@ -114,10 +229,16 @@
       gap: 10px;
       padding: 13px 20px;
       border-radius: 14px;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       font-weight: 700;
       text-decoration: none;
       transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
     }
 
     .btn:hover {
@@ -127,7 +248,7 @@
     .btn-primary {
       background: var(--brand-jade);
       color: #FFFFFF;
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      border: 1px solid rgba(52, 211, 153, 0.36);
     }
 
     .btn-primary:hover {
@@ -142,56 +263,369 @@
 
     .btn-secondary:hover {
       background: var(--surface-2);
-      border-color: var(--brand-primary-text);
+      border-color: var(--primary-text);
     }
 
-    .grid {
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--text-muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-item svg {
+      width: 15px;
+      height: 15px;
+      color: var(--success-text);
+    }
+
+    /* ── Hero Visual Card (Obsidian Vault Preview) ────────────────── */
+    .preview-card {
+      background: linear-gradient(180deg, rgba(21, 28, 43, 0.92) 0%, rgba(15, 20, 31, 0.96) 100%);
+      border: 1px solid var(--border-strong);
+      border-top-color: var(--border-specular);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .preview-app {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .preview-app img {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border-specular);
+    }
+
+    .preview-app strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .preview-app small {
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .pill-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      color: var(--primary-text);
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    .rate-pills {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-      margin-bottom: 32px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
     }
 
-    .card {
+    .rate-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      background: var(--surface-0);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .rate-pill.active {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: var(--text-primary);
+    }
+
+    .rate-pill img,
+    .rate-pill svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .preview-balance {
+      background: var(--surface-0);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .preview-balance-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .preview-balance-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .preview-balance-amount {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .preview-balance-amount span {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .delta-chip {
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--success-text);
+      font-size: 0.73rem;
+      font-weight: 800;
+    }
+
+    .preview-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-box {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .mini-box small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .mini-box strong {
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    /* ── Section Headings ─────────────────────────────────────────── */
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary-text);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 640px;
+    }
+
+    /* ── Feature Bento Grid ───────────────────────────────────────── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 14px;
+      margin-bottom: 52px;
+    }
+
+    .feature-card {
       background: var(--surface-1);
       border: 1px solid var(--border-hairline);
       border-radius: 20px;
       padding: 22px;
+      transition: border-color 160ms ease, transform 160ms ease;
     }
 
-    .card-label {
-      font-size: 12px;
+    .feature-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+
+    .icon-box svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .icon-jade {
+      background: rgba(52, 211, 153, 0.13);
+      border-color: rgba(52, 211, 153, 0.28);
+      color: var(--success-text);
+    }
+
+    .icon-blue {
+      background: rgba(96, 165, 250, 0.13);
+      border-color: rgba(96, 165, 250, 0.28);
+      color: var(--primary-text);
+    }
+
+    .icon-teal {
+      background: rgba(45, 212, 191, 0.13);
+      border-color: rgba(45, 212, 191, 0.28);
+      color: var(--currency-usdt);
+    }
+
+    .icon-indigo {
+      background: rgba(165, 180, 252, 0.13);
+      border-color: rgba(165, 180, 252, 0.28);
+      color: var(--vault-indigo);
+    }
+
+    .icon-amber {
+      background: rgba(251, 191, 36, 0.13);
+      border-color: rgba(251, 191, 36, 0.28);
+      color: var(--warning-text);
+    }
+
+    .icon-rose {
+      background: rgba(251, 113, 133, 0.13);
+      border-color: rgba(251, 113, 133, 0.28);
+      color: var(--danger-text);
+    }
+
+    .feature-card h3 {
+      font-size: 1.04rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--brand-primary-text);
-      margin-bottom: 8px;
+      margin-bottom: 7px;
+      letter-spacing: -0.01em;
     }
 
-    .card-label.jade { color: var(--brand-jade-text); }
-    .card-label.teal { color: var(--currency-usdt); }
-
-    .card h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      font-size: 0.92rem;
+    .feature-card p {
+      font-size: 0.9rem;
       color: var(--text-secondary);
     }
 
+    /* ── Privacy & Plans Banner ───────────────────────────────────── */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 52px;
+    }
+
+    .panel {
+      background: var(--surface-1);
+      border: 1px solid var(--border-hairline);
+      border-radius: 22px;
+      padding: 26px;
+    }
+
+    .panel.pro {
+      background: linear-gradient(160deg, rgba(5, 122, 85, 0.16) 0%, var(--surface-1) 62%);
+      border-color: rgba(52, 211, 153, 0.32);
+    }
+
+    .panel h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.89rem;
+      color: var(--text-primary);
+    }
+
+    .check-list svg {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      color: var(--success-text);
+    }
+
+    /* ── Support Card ─────────────────────────────────────────────── */
     .support-card {
       background: var(--surface-1);
       border: 1px solid var(--border-hairline);
       border-radius: 24px;
       padding: 28px;
-      margin-bottom: 24px;
     }
 
     .support-card h2 {
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       font-weight: 800;
       margin-bottom: 8px;
     }
@@ -210,8 +644,8 @@
 
     .link-item {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      gap: 14px;
       padding: 16px;
       border-radius: 16px;
       background: var(--surface-2);
@@ -222,27 +656,58 @@
     }
 
     .link-item:hover {
-      border-color: var(--brand-primary-text);
+      border-color: var(--primary-text);
       transform: translateY(-1px);
     }
 
-    .link-item strong {
-      font-size: 0.95rem;
+    .link-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(96, 165, 250, 0.13);
+      color: var(--primary-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .link-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .link-meta {
+      min-width: 0;
+    }
+
+    .link-meta strong {
+      display: block;
+      font-size: 0.94rem;
       font-weight: 700;
     }
 
-    .link-item span {
-      font-size: 0.85rem;
+    .link-meta span {
+      display: block;
+      font-size: 0.83rem;
       color: var(--text-secondary);
       word-break: break-word;
     }
 
+    /* ── Footer ───────────────────────────────────────────────────── */
     footer {
       border-top: 1px solid var(--border-hairline);
-      padding: 22px 20px;
+      padding: 24px 20px;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
     }
 
     footer a {
@@ -253,68 +718,306 @@
     footer a:hover {
       color: var(--text-primary);
     }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      nav a.hide-mobile {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/logo.png" alt="Ícono de Suma Finanzas" width="34" height="34" />
+        <span class="brand-text">
+          <strong>Suma</strong>
+          <span>Finanzas Personales</span>
+        </span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a class="hide-mobile" href="#funciones">Funciones</a>
+        <a class="hide-mobile" href="#privacidad">Privacidad</a>
+        <a href="#soporte">Soporte</a>
+      </nav>
+    </div>
+  </header>
+
   <main>
+    <!-- Hero -->
     <section class="hero">
-      <div class="badge">
-        <span class="dot"></span>
-        MP Devs · Local-First
+      <div>
+        <div class="badge">
+          <span class="dot"></span>
+          MP Devs · 100% Local-First
+        </div>
+        <h1>
+          Tus finanzas en Venezuela, <span class="accent">claras y bajo tu control</span>
+        </h1>
+        <p class="hero-copy">
+          Gestiona Bolívares, USD BCV, EUR BCV y USDT en un solo lugar. Suma calcula tu patrimonio real al instante, escanea facturas sin internet y mantiene tus datos exclusivamente en tu teléfono.
+        </p>
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://play.google.com/store/apps/details?id=com.mpdev.suma"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+            </svg>
+            Google Play
+          </a>
+          <a
+            class="btn btn-secondary"
+            href="https://apps.apple.com/app/id6809048107"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.16-.54 2.82-1.34z"/>
+            </svg>
+            App Store
+          </a>
+        </div>
+        <div class="trust-strip">
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 7v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V7l-8-4Z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>
+            </svg>
+            Sin servidores externos
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path stroke-linecap="round" d="M12 7v5l3 2"/>
+            </svg>
+            Tasas BCV y USDT al día
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="5" y="2" width="14" height="20" rx="3"/>
+              <path stroke-linecap="round" d="M10 18h4"/>
+            </svg>
+            Android e iOS
+          </span>
+        </div>
       </div>
-      <h1>Suma — Finanzas Personales</h1>
-      <p>
-        Controla tus cuentas en Bolívares, USD BCV, EUR BCV y USDT desde un solo lugar.
-        Tus datos viven exclusivamente en tu dispositivo, sin servidores externos que capturen tu información financiera.
-      </p>
-      <div class="cta-row">
-        <a
-          class="btn btn-primary"
-          href="https://play.google.com/store/apps/details?id=com.mpdev.suma"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Descargar en Google Play
-        </a>
-        <a
-          class="btn btn-secondary"
-          href="https://apps.apple.com/app/id6809048107"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Descargar en App Store
-        </a>
+
+      <!-- Visual Obsidian Vault Preview -->
+      <aside class="preview-card" aria-label="Vista resumida de Suma">
+        <div class="preview-top">
+          <div class="preview-app">
+            <img src="assets/logo.png" alt="Logo Suma" width="38" height="38" />
+            <div>
+              <strong>Suma 2.1</strong>
+              <small>Panel multimoneda</small>
+            </div>
+          </div>
+          <span class="pill-live">BCV · USDT</span>
+        </div>
+
+        <div class="rate-pills tabular">
+          <div class="rate-pill active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path stroke-linecap="round" d="M12 7v10M14.5 9.5c0-1.1-1.1-1.8-2.5-1.8s-2.5.7-2.5 1.8c0 2.2 5 1.3 5 3.6 0 1.2-1.1 1.9-2.5 1.9s-2.5-.7-2.5-1.9"/>
+            </svg>
+            USD
+          </div>
+          <div class="rate-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path stroke-linecap="round" d="M15 9.2A4 4 0 0 0 9.5 12 4 4 0 0 0 15 14.8M8 10.8h5M8 13.2h5"/>
+            </svg>
+            EUR
+          </div>
+          <div class="rate-pill">
+            <img src="assets/usdt.png" alt="USDT" width="15" height="15" />
+            USDT
+          </div>
+        </div>
+
+        <div class="preview-balance">
+          <div class="preview-balance-label">Balance Global Consolidado</div>
+          <div class="preview-balance-row tabular">
+            <div class="preview-balance-amount">Bs. · $ · €<span> · USDT</span></div>
+            <span class="delta-chip">En vivo</span>
+          </div>
+        </div>
+
+        <div class="preview-mini-grid">
+          <div class="mini-box">
+            <small>Escaneo OCR y Voz</small>
+            <strong>100% On-Device</strong>
+          </div>
+          <div class="mini-box">
+            <small>Seguridad</small>
+            <strong>Face ID · Huella</strong>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Core Features -->
+    <section id="funciones">
+      <div class="section-head">
+        <div class="section-kicker">Qué puedes hacer con Suma</div>
+        <h2>Diseñada para la realidad financiera del día a día</h2>
+        <p>
+          Cada módulo está pensado para ahorrarte cálculos manuales entre Bolívares y divisas sin sacrificar velocidad ni privacidad.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="icon-box icon-jade">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 7h7v7"/>
+            </svg>
+          </div>
+          <h3>Tasas en vivo y balance global</h3>
+          <p>
+            Consulta USD BCV, EUR BCV y USDT al instante, cambia tu moneda de referencia con un toque, visualiza la pérdida por devaluación y añade widgets a tu pantalla de inicio.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-box icon-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7V5a2 2 0 0 1 2-2h2M16 3h2a2 2 0 0 1 2 2v2M20 17v2a2 2 0 0 1-2 2h-2M8 21H6a2 2 0 0 1-2-2v-2"/>
+              <path stroke-linecap="round" d="M7 12h10"/>
+            </svg>
+          </div>
+          <h3>Captura rápida, OCR y voz</h3>
+          <p>
+            Registra ingresos, gastos y transferencias dictando por voz, escaneando facturas localmente, pegando comprobantes en iOS o capturando notificaciones bancarias y Binance P2P en Android.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-box icon-teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="3"/>
+              <path stroke-linecap="round" d="M2 10h20M6 15h4"/>
+            </svg>
+          </div>
+          <h3>Cuentas, billeteras y Pago Móvil</h3>
+          <p>
+            Organiza cuentas en Bolívares y Divisas con tarjetas visuales, comparte tus datos de Pago Móvil en un toque y convierte montos al vuelo con la calculadora inteligente.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-box icon-indigo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="17" rx="3"/>
+              <path stroke-linecap="round" d="M8 2v4M16 2v4M3 10h18M8 14h4"/>
+            </svg>
+          </div>
+          <h3>Deudas, cuotas y recordatorios</h3>
+          <p>
+            Lleva el control de préstamos y fiados (por cobrar y por pagar) en pago único o planes de cuotas —incluida frecuencia cada 14 días— con avisos locales y cobro rápido por WhatsApp.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-box icon-amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 9 9h-9V3Z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.5 3.7A9 9 0 0 1 20.3 8.5H15.5V3.7Z"/>
+            </svg>
+          </div>
+          <h3>Presupuestos, metas y cierre de mes</h3>
+          <p>
+            Define presupuestos mensuales por categoría, monitorea tus metas de ahorro, revisa tu proyección de cierre y comparte o guarda un resumen claro al terminar cada mes.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-box icon-rose">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="3"/>
+              <path stroke-linecap="round" d="M8 11V7a4 4 0 1 1 8 0v4"/>
+            </svg>
+          </div>
+          <h3>Privacidad y respaldos bajo tu control</h3>
+          <p>
+            Protege tu información con Face ID o huella, oculta montos en público con un toque y respalda tu base de datos en archivo local o directamente en tu propio Google Drive.
+          </p>
+        </article>
       </div>
     </section>
 
-    <section class="grid" aria-label="Características principales">
-      <article class="card">
-        <div class="card-label jade">Multimoneda</div>
-        <h2>Tasas en vivo y balance global</h2>
+    <!-- Privacy & Plans -->
+    <section id="privacidad" class="split-grid">
+      <div class="panel">
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 7v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V7l-8-4Z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>
+          </svg>
+          Arquitectura Local-First
+        </h3>
         <p>
-          Seguimiento diario de USD BCV, EUR BCV y USDT con calculadora inteligente y control de pérdida por devaluación.
+          Tus balances, cuentas, comprobantes y deudas se guardan únicamente en tu dispositivo. Suma no utiliza servidores propios para recopilar ni vender tus datos financieros.
         </p>
-      </article>
-      <article class="card">
-        <div class="card-label">Privacidad</div>
-        <h2>100% en tu dispositivo</h2>
+        <ul class="check-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+            Funciona sin conexión para registrar y consultar tus finanzas.
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+            Respaldos gratuitos en archivo local o en tu Google Drive personal.
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+            Exportación completa y borrado total inmediato cuando lo decidas.
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel pro">
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m12 3 2.5 5.3 5.8.8-4.2 4.1 1 5.8-5.1-2.7-5.1 2.7 1-5.8-4.2-4.1 5.8-.8L12 3Z"/>
+          </svg>
+          Gratis y Suma Pro
+        </h3>
         <p>
-          Base de datos local, escaneo de facturas on-device y respaldos opcionales bajo tu propio Google Drive o archivo local.
+          Empieza gratis con todo lo esencial para llevar tus finanzas al día, con opción de anuncios bonificados voluntarios para usos extra o acceso ilimitado con Suma Pro.
         </p>
-      </article>
-      <article class="card">
-        <div class="card-label teal">Control total</div>
-        <h2>Deudas, cuotas y presupuesto</h2>
-        <p>
-          Gestiona cuentas por cobrar y pagar en pago único o cuotas programadas, presupuestos mensuales y metas financieras.
-        </p>
-      </article>
+        <ul class="check-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+            Plan gratuito completo sin anuncios intrusivos ni banners.
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+            Suma Pro desbloquea cuentas, deudas, movimientos, OCR y captura automática ilimitados.
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+            Suscripciones gestionadas de forma segura por Google Play y App Store.
+          </li>
+        </ul>
+      </div>
     </section>
 
-    <section class="support-card" aria-label="Soporte y contacto">
-      <h2>Soporte y Documentación</h2>
+    <!-- Support -->
+    <section id="soporte" class="support-card" aria-label="Soporte y contacto">
+      <h2>Soporte y Contacto Oficial</h2>
       <p>
-        ¿Tienes dudas, sugerencias o necesitas reportar un inconveniente con Suma? Escríbenos por cualquiera de nuestros canales oficiales.
+        ¿Necesitas ayuda con la app, tienes una idea para mejorar Suma o deseas reportar un problema? Contáctanos directamente por nuestros canales oficiales.
       </p>
       <div class="links-list">
         <a
@@ -323,20 +1026,43 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <strong>Centro de Soporte (GitHub)</strong>
-          <span>github.com/ManuelPuntosGG/Soporte-Suma</span>
+          <span class="link-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+            </svg>
+          </span>
+          <span class="link-meta">
+            <strong>Centro de Soporte (GitHub)</strong>
+            <span>github.com/ManuelPuntosGG/Soporte-Suma</span>
+          </span>
         </a>
+
         <a class="link-item" href="mailto:soporte@sumafinanzas.app">
-          <strong>Correo de Soporte y Privacidad</strong>
-          <span>soporte@sumafinanzas.app</span>
+          <span class="link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/>
+            </svg>
+          </span>
+          <span class="link-meta">
+            <strong>Correo de Soporte y Privacidad</strong>
+            <span>soporte@sumafinanzas.app</span>
+          </span>
         </a>
       </div>
     </section>
   </main>
 
   <footer>
-    © 2026 MP Devs · Suma Finanzas ·
-    <a href="/app-ads.txt">app-ads.txt</a>
+    <div class="footer-links">
+      <span>© 2026 MP Devs · Suma Finanzas</span>
+      <span>·</span>
+      <a href="https://play.google.com/store/apps/details?id=com.mpdev.suma" target="_blank" rel="noopener noreferrer">Google Play</a>
+      <span>·</span>
+      <a href="https://apps.apple.com/app/id6809048107" target="_blank" rel="noopener noreferrer">App Store</a>
+      <span>·</span>
+      <a href="/app-ads.txt">app-ads.txt</a>
+    </div>
   </footer>
 </body>
 </html>
